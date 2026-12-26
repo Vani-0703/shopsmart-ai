@@ -19,8 +19,12 @@ const categories = [
     items: ["Earbuds", "Headphones", "Charging cables", "Power banks", "Keyboards", "Phones", "Cameras", "Speakers", "Smartwatches"],
   },
   {
-    name: "Kitchen", slug: "kitchen", image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=78",
-    items: ["Induction cooktops", "Blenders", "Air fryers", "Toasters", "Coffee makers", "Kettles", "Cookware"],
+    name: "Kitchen Appliances", slug: "kitchen", image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&q=78",
+    items: ["Induction cooktops", "Blenders", "Air fryers", "Toasters", "Coffee makers", "Kettles", "Microwaves", "Rice cookers", "Juicers", "Mixer grinders", "Cookware"],
+  },
+  {
+    name: "Home Appliances", slug: "appliances", image: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=900&q=78",
+    items: ["Refrigerators", "Washing machines", "Dishwashers", "Air conditioners", "Vacuum cleaners", "Ceiling fans", "Water purifiers"],
   },
   {
     name: "Fitness", slug: "fitness", image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=78",
