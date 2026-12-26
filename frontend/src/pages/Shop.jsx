@@ -10,6 +10,7 @@ const Shop = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
@@ -42,7 +43,7 @@ const Shop = () => {
       if (!cancelled) setLoading(false);
     });
     return () => { cancelled = true; };
-  }, [filters, page, searchParams]);
+  }, [filters, page, searchParams, reloadKey]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -85,7 +86,7 @@ const Shop = () => {
               <h2 className="font-semibold text-lg mb-2">Product catalogue unavailable</h2>
               <p className="text-slate-400 text-sm mb-3">{loadError}</p>
               <p className="text-slate-500 text-xs">The live API URL or database connection needs to be configured. Product images cannot appear until product records load successfully.</p>
-              <button onClick={() => setPage((current) => current)} className="btn-ghost mt-4">Retry loading</button>
+              <button onClick={() => setReloadKey((key) => key + 1)} className="btn-ghost mt-4">Retry loading</button>
             </div>
           ) : products.length === 0 ? (
             <div className="glass-card p-12 text-center text-slate-400">
