@@ -36,7 +36,7 @@ const ProductCard = ({ product }) => {
       <Link to={`/products/${product.slug || product._id}`} className="block">
         <div className="relative aspect-square overflow-hidden bg-slate-100 dark:bg-slate-800">
           <img
-            src={getProductImage(product)}
+            src={product.__listingImage || getProductImage(product)}
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
             loading="lazy"
