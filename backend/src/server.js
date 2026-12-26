@@ -35,7 +35,7 @@ const isAllowedOrigin = (origin, callback) => {
   if (!origin) return callback(null, true); // server-to-server / health checks
   const isProjectPreview =
     /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin) &&
-    origin.toLowerCase().includes("shopsmart-ai");
+    (origin.toLowerCase().includes("shopsmart-ai") || new URL(origin).hostname.startsWith("shopsmart-"));
   if (allowedOrigins.includes(origin) || isProjectPreview) return callback(null, true);
   return callback(new Error("Origin not allowed by ShopSmart AI CORS policy"));
 };
