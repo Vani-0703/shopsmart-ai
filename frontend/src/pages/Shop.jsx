@@ -25,11 +25,20 @@ const Shop = () => {
     const params = { ...filters, page, limit: 12, keyword: searchParams.get("keyword") || "" };
     Object.keys(params).forEach((k) => !params[k] && delete params[k]);
 
+    let cancelled = false;
     api.get("/products", { params }).then(({ data }) => {
-      setProducts(data.products);
-      setPages(data.pages);
-      setLoading(false);
+      if (cancelled) return;
+      setProducts(Array.isArray(data.products) ? data.products : []);
+      setPages(data.pages || 1);
+    }).catch((error) => {
+      if (cancelled) return;
+      console.error("Unable to load ShopSmart products:", error);
+      setProducts([]);
+      setPages(1);
+    }).finally(() => {
+      if (!cancelled) setLoading(false);
     });
+    return () => { cancelled = true; };
   }, [filters, page, searchParams]);
 
   return (
