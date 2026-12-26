@@ -19,7 +19,7 @@ const categories = [
     items: ["Earbuds", "Headphones", "Charging cables", "Power banks", "Keyboards", "Phones", "Cameras", "Speakers", "Smartwatches"],
   },
   {
-    name: "Kitchen", slug: "kitchen", image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=78",
+    name: "Kitchen Appliances", slug: "kitchen", image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&q=78",
     items: ["Induction cooktops", "Blenders", "Air fryers", "Toasters", "Coffee makers", "Kettles", "Cookware"],
   },
   {
