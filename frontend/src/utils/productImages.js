@@ -202,4 +202,66 @@ export const getProductImages = (product) => {
 };
 
 export const getProductImage = (product) => getProductImages(product)[0];
+[0];
 export default PRODUCT_IMAGE_GALLERIES;
+
+
+// Candidate pools are deliberately type-specific. They are used only when the
+// stored seller/demo URL is missing or already used by another card on the page.
+const TYPE_IMAGE_ALTERNATES = {
+  "bluetooth speaker": [
+    TYPE_IMAGES["bluetooth speaker"],
+    U("photo-1589003077984-894e133dabab"),
+    U("photo-1608043152269-423dbba4e7e1"),
+    U("photo-1608156639585-b3a032ef9689"),
+  ],
+  headphones: [TYPE_IMAGES.headphones, U("photo-1505740420928-5e560c06d30e"), U("photo-1546435770-a3e426bf472b")],
+  "wireless earbuds": [TYPE_IMAGES["wireless earbuds"], U("photo-1590658268037-6bf12165a8df"), U("photo-1606220945770-b5b6c2c55bf1")],
+  "kitchen blender": [TYPE_IMAGES["kitchen blender"], U("photo-1570222094114-d054a817e56b"), U("photo-1585515320310-259814833e62")],
+  "mixer grinder": [TYPE_IMAGES["mixer grinder"], U("photo-1578643463396-0997cb5328c1"), U("photo-1570222094114-d054a817e56b")],
+  "smartphone": [TYPE_IMAGES.smartphone, U("photo-1511707171634-5f897ff02aa9"), U("photo-1598327105666-5b89351aff97")],
+  "laptop computer": [TYPE_IMAGES["laptop computer"], U("photo-1496181133206-80ce9b88a853"), U("photo-1517336714731-489689fd1ca8")],
+};
+
+const imageKey = (url) => {
+  try {
+    const parsed = new URL(url);
+    return parsed.hostname + parsed.pathname;
+  } catch {
+    return String(url || "").split("?")[0];
+  }
+};
+
+// Returns one image per product for a rendered product grid. Existing seller
+// images are retained when unique; repeated legacy/demo URLs are replaced by
+// a different image from that product's own type pool.
+export const getUniqueProductImageMap = (products = []) => {
+  const used = new Set();
+  const result = new Map();
+  for (const product of products) {
+    const keyword = getProductKeyword(product);
+    const uploaded = (product?.images || [])
+      .map((image) => (typeof image === "string" ? image : image?.url))
+      .filter((url) => url && !isKnownGenericImage(url));
+    const candidates = [
+      ...uploaded,
+      ...(TYPE_IMAGE_ALTERNATES[keyword] || [TYPE_IMAGES[keyword]]).filter(Boolean),
+    ];
+    let selected = candidates.find((url) => !used.has(imageKey(url)));
+    if (!selected) {
+      // Last-resort unique image from the same broad product department.
+      const category = normalize(product?.category);
+      const department = {
+        electronics: ["smartphone", "computer keyboard", "digital camera", "bluetooth speaker", "computer monitor"],
+        kitchen: ["induction cooktop", "air fryer", "kitchen blender", "toaster", "coffee maker", "electric kettle", "microwave oven", "rice cooker", "juicer", "mixer grinder"],
+        appliances: ["refrigerator", "washing machine", "dishwasher", "air conditioner", "vacuum cleaner", "ceiling fan", "water purifier"],
+      }[category] || Object.keys(TYPE_IMAGES);
+      selected = department.map((key) => TYPE_IMAGES[key]).find((url) => url && !used.has(imageKey(url)));
+    }
+    if (selected) {
+      used.add(imageKey(selected));
+      result.set(String(product?._id ?? product?.id ?? product?.name), selected);
+    }
+  }
+  return result;
+};
