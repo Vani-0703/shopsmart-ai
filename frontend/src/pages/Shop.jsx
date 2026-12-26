@@ -4,6 +4,7 @@ import api from "../services/api";
 import ProductCard from "../components/ProductCard";
 import SearchFilters from "../components/SearchFilters";
 import { SlidersHorizontal } from "lucide-react";
+import { getUniqueProductImageMap } from "../utils/productImages";
 
 const Shop = () => {
   const [searchParams] = useSearchParams();
