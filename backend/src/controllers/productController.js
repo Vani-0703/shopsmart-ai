@@ -21,28 +21,6 @@ export const getProducts = asyncHandler(async (req, res) => {
 
   if (keyword) query.$text = { $search: keyword };
   if (category) query.$expr = { $eq: [{ $toLower: "$category" }, String(category).toLowerCase()] };
-import Product from "../models/Product.js";
-
-// @desc  Get all products with search, filters, sort & pagination
-// @route GET /api/products
-// @access Public
-export const getProducts = asyncHandler(async (req, res) => {
-  const {
-    keyword,
-    category,
-    minPrice,
-    maxPrice,
-    brand,
-    rating,
-    sort,
-    page = 1,
-    limit = 12,
-  } = req.query;
-
-  const query = { isActive: true };
-
-  if (keyword) query.$text = { $search: keyword };
-, $options: "i" };
   if (brand) query.brand = brand;
   if (rating) query.ratingsAverage = { $gte: Number(rating) };
   if (minPrice || maxPrice) {
