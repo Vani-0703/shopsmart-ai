@@ -20,7 +20,7 @@ export const getProducts = asyncHandler(async (req, res) => {
   const query = { isActive: true };
 
   if (keyword) query.$text = { $search: keyword };
-  if (category) query.category = { $regex: `^${String(category).replace(/[.*+?^${}()|[\]\\]/g, "\\  if (category) query.category = category;")}import asyncHandler from "express-async-handler";
+  if (category) query.$expr = { $eq: [{ $toLower: "$category" }, String(category).toLowerCase()] };
 import Product from "../models/Product.js";
 
 // @desc  Get all products with search, filters, sort & pagination
