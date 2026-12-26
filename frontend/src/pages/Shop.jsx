@@ -9,6 +9,7 @@ const Shop = () => {
   const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
@@ -22,6 +23,7 @@ const Shop = () => {
 
   useEffect(() => {
     setLoading(true);
+    setLoadError("");
     const params = { ...filters, page, limit: 12, keyword: searchParams.get("keyword") || "" };
     Object.keys(params).forEach((k) => !params[k] && delete params[k]);
 
@@ -33,6 +35,7 @@ const Shop = () => {
     }).catch((error) => {
       if (cancelled) return;
       console.error("Unable to load ShopSmart products:", error);
+      setLoadError(error.message || "The product service could not be reached.");
       setProducts([]);
       setPages(1);
     }).finally(() => {
@@ -76,6 +79,13 @@ const Shop = () => {
               {Array.from({ length: 9 }).map((_, i) => (
                 <div key={i} className="skeleton aspect-square" />
               ))}
+            </div>
+          ) : loadError ? (
+            <div className="glass-card p-8 text-center" role="alert">
+              <h2 className="font-semibold text-lg mb-2">Product catalogue unavailable</h2>
+              <p className="text-slate-400 text-sm mb-3">{loadError}</p>
+              <p className="text-slate-500 text-xs">The live API URL or database connection needs to be configured. Product images cannot appear until product records load successfully.</p>
+              <button onClick={() => setPage((current) => current)} className="btn-ghost mt-4">Retry loading</button>
             </div>
           ) : products.length === 0 ? (
             <div className="glass-card p-12 text-center text-slate-400">
