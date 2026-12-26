@@ -37,7 +37,7 @@ const TYPE_IMAGES = {
   "vacuum cleaner": U("photo-1558317374-067fb5f30001"),
   "ceiling fan": U("photo-1631679706909-1844bbd07221"),
   "water purifier": U("photo-1602143407151-7111542de6e8"),
-  oven: U("photo-1585659722983-3a675dabf23d"),
+  oven: U("photo-1604908176997-125f25cc6f3d"),
   // Fitness
   "yoga mat": U("photo-1544367567-0f2fcb009e0b"),
   dumbbells: U("photo-1583454110551-21f2fa2afe61"),
@@ -50,7 +50,7 @@ const TYPE_IMAGES = {
   sunglasses: U("photo-1511499767150-a48a237f0083"),
   backpack: U("photo-1553062407-98eeb64c6a62"),
   handbag: U("photo-1584917865442-de89df76afd3"),
-  "wrist watch": U("photo-1523275335684-37898b6baf30"),
+  "wrist watch": U("photo-1524592094714-0f0654e20314"),
   "leather belt": U("photo-1624222247344-550fb60583dc"),
   "desk lamp": U("photo-1507473885765-e6ed057f782c"),
   "home mirror": U("photo-1618220179428-22790b1a42a1"),
