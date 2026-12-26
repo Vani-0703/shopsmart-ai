@@ -60,12 +60,20 @@ const normalize = (value) => String(value || "").trim().toLowerCase().replace(/&
 const hashString = (value) => { let hash = 2166136261; for (let i = 0; i < value.length; i += 1) { hash ^= value.charCodeAt(i); hash = Math.imul(hash, 16777619); } return Math.abs(hash >>> 0); };
 
 const getProductKeyword = (product) => {
-  const name = normalize(product?.name);
-  for (const [terms, keyword] of PRODUCT_KEYWORDS) if (terms.some((term) => name.includes(term))) return keyword;
+  // Match the actual product name and seller-provided taxonomy before using a category fallback.
+  const searchText = normalize([
+    product?.name,
+    product?.subCategory,
+    ...(Array.isArray(product?.tags) ? product.tags : []),
+  ].filter(Boolean).join(" "));
+  for (const [terms, keyword] of PRODUCT_KEYWORDS) {
+    if (terms.some((term) => searchText.includes(term))) return keyword;
+  }
   const category = normalize(product?.category);
   const options = {
     electronics: ["wireless earbuds", "headphones", "smartphone", "smartwatch", "digital camera", "bluetooth speaker"],
-    kitchen: ["induction cooktop", "kitchen blender", "air fryer", "toaster", "coffee maker", "electric kettle", "cookware"],
+    // Never randomly assign a different appliance photo to an unrecognized kitchen product.
+    kitchen: ["unknown-appliance"],
     fitness: ["dumbbells", "yoga mat", "resistance bands", "treadmill", "fitness equipment", "running shoes"],
     accessories: ["leather wallet", "sunglasses", "backpack", "handbag", "wrist watch", "leather belt"],
     home: ["desk lamp", "home mirror", "home vase", "cushion", "home organizer", "home decor"],
@@ -89,6 +97,10 @@ export const getProductImages = (product) => {
   const exactDemoGallery = PRODUCT_IMAGE_GALLERIES[product?.name];
   if (exactDemoGallery) return exactDemoGallery;
   const keyword = getProductKeyword(product);
+  if (keyword === "unknown-appliance") {
+    const placeholder = "https://placehold.co/900x900/f1f5f9/475569?text=Add+correct+product+photo";
+    return [placeholder];
+  }
   const image = TYPE_IMAGES[keyword] || TYPE_IMAGES.smartphone;
   return [image, image, image];
 };
