@@ -13,7 +13,13 @@ const TYPE_IMAGES = {
   "air fryer": U("photo-1556910103-1c02745aae4d"), "kitchen blender": U("photo-1570222094114-d054a817e56b"),
   toaster: U("photo-1585238342024-78d387f4a707"), "coffee maker": U("photo-1495474472287-4d71bcdd2085"),
   "electric kettle": U("photo-1594212699903-ec8a3eca50f5"), cookware: U("photo-1556910103-1c02745aae4d"),
-  "microwave oven": U("photo-1585659722983-3a675dabf23d"), "yoga mat": U("photo-1544367567-0f2fcb009e0b"),
+  "microwave oven": U("photo-1585659722983-3a675dabf23d"),
+  refrigerator: U("photo-1571175443880-49e1d25b2bc5"), "washing machine": U("photo-1626806787461-102c1bfaaea1"),
+  dishwasher: U("photo-1584622650111-993a426fbf0a"), "air conditioner": U("photo-1631545806609-8b6b6b1f4f42"),
+  "vacuum cleaner": U("photo-1558317374-067fb5f30001"), "ceiling fan": U("photo-1631545806609-8b6b6b1f4f42"),
+  "rice cooker": U("photo-1585515320310-259814833e62"), juicer: U("photo-1570222094114-d054a817e56b"),
+  "mixer grinder": U("photo-1570222094114-d054a817e56b"), "water purifier": U("photo-1584622650111-993a426fbf0a"), oven: U("photo-1585659722983-3a675dabf23d"),
+  "yoga mat": U("photo-1544367567-0f2fcb009e0b"),
   dumbbells: U("photo-1583454110551-21f2fa2afe61"), "resistance bands": U("photo-1598971639058-a4e3d2d9b4a6"),
   treadmill: U("photo-1576678927484-cc907957088c"), "fitness equipment": U("photo-1534438327276-14e5300c3a48"),
   "running shoes": U("photo-1542291026-7eec264c27ff"), "leather wallet": U("photo-1627123424574-724758594e93"),
@@ -44,6 +50,11 @@ const PRODUCT_KEYWORDS = [
   [["keyboard"], "computer keyboard"], [["mouse"], "computer mouse"], [["smartphone", "phone", "mobile"], "smartphone"],
   [["laptop", "notebook"], "laptop computer"], [["tablet"], "tablet computer"], [["smartwatch", "smart watch"], "smartwatch"],
   [["camera", "dslr"], "digital camera"], [["speaker", "soundbar"], "bluetooth speaker"], [["monitor", "display"], "computer monitor"],
+  [["refrigerator", "fridge"], "refrigerator"], [["washing machine", "washer"], "washing machine"],
+  [["dishwasher"], "dishwasher"], [["air conditioner", "ac"], "air conditioner"],
+  [["vacuum", "hoover"], "vacuum cleaner"], [["ceiling fan", "fan"], "ceiling fan"],
+  [["rice cooker"], "rice cooker"], [["juicer"], "juicer"], [["mixer grinder", "grinder"], "mixer grinder"],
+  [["water purifier", "water filter"], "water purifier"], [["oven"], "oven"],
   [["induction", "cooktop", "stove"], "induction cooktop"], [["air fryer"], "air fryer"], [["blender", "mixer"], "kitchen blender"],
   [["toaster"], "toaster"], [["coffee", "espresso"], "coffee maker"], [["microwave"], "microwave oven"], [["kettle"], "electric kettle"],
   [["cookware", "pan", "pot"], "cookware"], [["yoga"], "yoga mat"], [["dumbbell", "weight"], "dumbbells"], [["treadmill"], "treadmill"],
@@ -61,11 +72,16 @@ const hashString = (value) => { let hash = 2166136261; for (let i = 0; i < value
 
 const getProductKeyword = (product) => {
   const name = normalize(product?.name);
-  for (const [terms, keyword] of PRODUCT_KEYWORDS) if (terms.some((term) => name.includes(term))) return keyword;
+  const subCategory = normalize(product?.subCategory || product?.subcategory);
+  const tags = Array.isArray(product?.tags) ? product.tags.map(normalize).join(" ") : "";
+  const searchText = [name, subCategory, tags].filter(Boolean).join(" ");
+  for (const [terms, keyword] of PRODUCT_KEYWORDS) {
+    if (terms.some((term) => searchText.includes(term))) return keyword;
+  }
   const category = normalize(product?.category);
   const options = {
     electronics: ["wireless earbuds", "headphones", "smartphone", "smartwatch", "digital camera", "bluetooth speaker"],
-    kitchen: ["induction cooktop", "kitchen blender", "air fryer", "toaster", "coffee maker", "electric kettle", "cookware"],
+    kitchen: ["induction cooktop", "kitchen blender", "air fryer", "toaster", "coffee maker", "electric kettle", "microwave oven", "refrigerator", "washing machine", "dishwasher", "vacuum cleaner", "rice cooker", "juicer", "mixer grinder"],
     fitness: ["dumbbells", "yoga mat", "resistance bands", "treadmill", "fitness equipment", "running shoes"],
     accessories: ["leather wallet", "sunglasses", "backpack", "handbag", "wrist watch", "leather belt"],
     home: ["desk lamp", "home mirror", "home vase", "cushion", "home organizer", "home decor"],
@@ -90,7 +106,7 @@ export const getProductImages = (product) => {
   if (exactDemoGallery) return exactDemoGallery;
   const keyword = getProductKeyword(product);
   const image = TYPE_IMAGES[keyword] || TYPE_IMAGES.smartphone;
-  return [image, image, image];
+  return [image];
 };
 
 export const getProductImage = (product) => getProductImages(product)[0];
