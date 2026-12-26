@@ -46,6 +46,8 @@ const Shop = () => {
     return () => { cancelled = true; };
   }, [filters, page, searchParams, reloadKey]);
 
+  const uniqueProductImages = getUniqueProductImageMap(products);
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="flex items-center justify-between mb-6">
@@ -97,7 +99,10 @@ const Shop = () => {
             <>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
                 {products.map((p) => (
-                  <ProductCard key={p._id} product={p} />
+                  <ProductCard
+                    key={p._id}
+                    product={{ ...p, __listingImage: uniqueProductImages.get(String(p._id ?? p.id ?? p.name)) }}
+                  />
                 ))}
               </div>
 
