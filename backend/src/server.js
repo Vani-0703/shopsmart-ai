@@ -24,9 +24,24 @@ import adminRoutes from "./routes/adminRoutes.js";
 const app = express();
 const server = http.createServer(app);
 
-const io = new Server(server, {
-  cors: { origin: process.env.CLIENT_URL || "*", credentials: true },
-});
+// Allow the configured frontend plus this project's Vercel preview deployments.
+// Credentialed CORS cannot use "*" as an origin.
+const allowedOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const isAllowedOrigin = (origin, callback) => {
+  if (!origin) return callback(null, true); // server-to-server / health checks
+  const isProjectPreview =
+    /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin) &&
+    origin.toLowerCase().includes("shopsmart-ai");
+  if (allowedOrigins.includes(origin) || isProjectPreview) return callback(null, true);
+  return callback(new Error("Origin not allowed by ShopSmart AI CORS policy"));
+};
+
+const corsOptions = { origin: isAllowedOrigin, credentials: true };
+const io = new Server(server, { cors: corsOptions });
 
 // Make io accessible in controllers via req.app.get("io") if needed later
 app.set("io", io);
@@ -42,7 +57,7 @@ connectDB();
 app.use("/api/webhooks", webhookRoutes);
 
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL || "*", credentials: true }));
+app.use(cors(corsOptions));
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
